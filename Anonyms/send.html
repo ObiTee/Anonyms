@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Send Message</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { font-family: Arial; text-align: center; padding: 50px; }
+textarea { width: 300px; height: 100px; margin: 10px; }
+button { padding: 10px 20px; cursor: pointer; }
+img { width: 100px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<h1>Send Anonymous Message</h1>
+<img id="profilePic" src=""><br>
+<p id="username"></p>
+<textarea id="message" placeholder="Type your message"></textarea><br>
+<button onclick="sendMessage()">Send</button>
+
+<script>
+// Get user data from URL
+const params = new URLSearchParams(window.location.search);
+document.getElementById('username').innerText = params.get('user');
+document.getElementById('profilePic').src = params.get('pic');
+
+function sendMessage(){
+    const msg = document.getElementById('message').value;
+    if(!msg) return alert("Write a message!");
+    // Send to admin page using localStorage (for offline demo)
+    let messages = JSON.parse(localStorage.getItem('messages') || "[]");
+    messages.push({user: params.get('user'), pic: params.get('pic'), msg});
+    localStorage.setItem('messages', JSON.stringify(messages));
+    alert("Message sent!");
+    document.getElementById('message').value = "";
+}
+</script>
+</body>
+</html>

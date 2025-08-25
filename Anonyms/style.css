@@ -1,0 +1,84 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0a1f44;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container, .admin-container {
+    text-align: center;
+    background-color: #13294b;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+}
+
+input, textarea, button {
+    display: block;
+    margin: 15px auto;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 80%;
+}
+
+textarea {
+    height: 100px;
+}
+
+button {
+    background-color: #0a3d91;
+    color: white;
+    cursor: pointer;
+}
+
+.profile-preview {
+    display: none;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 20px auto;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+.message-box {
+    width: 300px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 15px auto 10px auto;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+.message-header {
+    background-color: #0a3d91;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 18px;
+}
+
+.message-content {
+    background-color: white;
+    color: #0a3d91;
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+    word-wrap: break-word;
+}
